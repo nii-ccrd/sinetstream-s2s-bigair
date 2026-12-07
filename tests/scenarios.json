@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "positive and negative S4S examples",
+    "MQTT history and ACL",
+    "recording and clip playback"
+  ],
+  "profiles": [
+    "bigair/camera-segment/v1",
+    "bigair/camera/v1",
+    "bigair/skier/v1",
+    "bigair/skier/v2"
+  ]
+}

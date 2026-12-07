@@ -1,0 +1,10 @@
+{
+  "topic": "s4s/v1/bigair/camera/v1/a7449b5e-92ed-4d94-97b4-5e45b7be132a/jump-main/event",
+  "payload": [
+    { "bt": 1796259600, "n": "meta/boot_id", "vs": "boot-jump-main-a" },
+    { "n": "meta/seq", "u": "count", "v": 190 },
+    { "n": "event/name", "vs": "recording_ref" },
+    { "n": "media/id", "vs": "rec-jump-main-a-001" },
+    { "n": "media/duration", "u": "s", "v": 12.5 }
+  ]
+}

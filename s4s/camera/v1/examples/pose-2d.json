@@ -1,0 +1,13 @@
+{
+  "topic": "s4s/v1/bigair/camera/v1/a7449b5e-92ed-4d94-97b4-5e45b7be132a/jump-main/periodic",
+  "payload": [
+    { "bt": 1796259603.25, "n": "meta/boot_id", "vs": "boot-jump-main-a" },
+    { "n": "meta/seq", "u": "count", "v": 111 },
+    { "n": "pose/frame_index", "u": "count", "v": 195 },
+    { "n": "pose/person_index", "u": "count", "v": 0 },
+    { "n": "pose/track_id", "vs": "track-01" },
+    { "n": "media/id", "vs": "rec-jump-main-a-001" },
+    { "n": "pose/nose/x", "v": 0.43 },
+    { "n": "pose/nose/y", "v": 0.31 }
+  ]
+}

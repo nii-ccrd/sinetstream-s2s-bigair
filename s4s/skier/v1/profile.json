@@ -1,0 +1,22 @@
+{
+  "label": "選手（未実装）",
+  "entityId": "選手に割り当てる内部ID。`001`のような文字列を使い、Deviceを交換しても引き継ぎます。氏名や所属は別途管理します。",
+  "messages": [
+    {
+      "type": "periodic",
+      "groups": [
+        "meta",
+        "gps",
+        "imu"
+      ],
+      "requiredAny": [
+        "gps/lat",
+        "imu/ax"
+      ],
+      "legacySchema": "skier-v1"
+    }
+  ],
+  "topicAliases": [
+    "bigair/athlete/v1"
+  ]
+}

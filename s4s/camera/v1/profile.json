@@ -1,0 +1,55 @@
+{
+  "label": "撮影カメラ（Draft）",
+  "entityId": "撮影カメラを現場で識別する文字列。例は `jump-main`。機器の一意な識別には `device-id` を使います。",
+  "description": "Camera Event、Recordingの参照、およびカメラ由来の2D・人体基準3D姿勢観測のDraftです。",
+  "messages": [
+    {
+      "type": "event",
+      "groups": [
+        "meta",
+        "event",
+        "media"
+      ],
+      "requiredAny": [
+        "event/name"
+      ],
+      "documentedEvents": {
+        "marker": {
+          "label": "撮影マーカー",
+          "description": "撮影マーカー",
+          "required": []
+        },
+        "recording_started": {
+          "label": "撮影開始",
+          "description": "撮影開始",
+          "required": []
+        },
+        "recording_stopped": {
+          "label": "撮影終了",
+          "description": "撮影終了",
+          "required": []
+        },
+        "recording_ref": {
+          "label": "録画参照",
+          "description": "録画参照",
+          "required": [
+            "media/id",
+            "media/duration"
+          ]
+        }
+      }
+    },
+    {
+      "type": "periodic",
+      "groups": [
+        "meta",
+        "media",
+        "pose",
+        "pose3d"
+      ],
+      "requiredAny": [
+        "pose/frame_index"
+      ]
+    }
+  ]
+}

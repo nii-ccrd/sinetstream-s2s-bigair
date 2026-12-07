@@ -1,0 +1,57 @@
+{
+  "label": "skier 競技イベント（Draft）",
+  "entityId": "割り当てられた選手のEntity ID。",
+  "messages": [
+    {
+      "type": "event",
+      "groups": [
+        "meta",
+        "event",
+        "jump"
+      ],
+      "requiredAny": [
+        "event/name"
+      ],
+      "events": {
+        "jump_takeoff_candidate": {
+          "label": "離陸候補",
+          "description": "離陸と推定した時刻。",
+          "required": [
+            "jump/id"
+          ]
+        },
+        "jump_landing_candidate": {
+          "label": "着地候補",
+          "description": "着地と推定した時刻。",
+          "required": [
+            "jump/id"
+          ]
+        },
+        "jump_assessed": {
+          "label": "ジャンプ判定",
+          "description": "採用した候補の連番または誤検出を通知。completeでは採用した離陸の取得時刻が着地の取得時刻以前であること。",
+          "required": [
+            "jump/id",
+            "jump/decision"
+          ],
+          "variants": {
+            "field": "jump/decision",
+            "cases": {
+              "complete": [
+                "jump/takeoff_seq",
+                "jump/landing_seq"
+              ],
+              "takeoff_only": [
+                "jump/takeoff_seq"
+              ],
+              "landing_only": [
+                "jump/landing_seq"
+              ],
+              "dismissed": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

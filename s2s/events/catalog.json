@@ -1,0 +1,4 @@
+{
+  "bigair/skier/v2": {"target":"session_subject","key":["jump/id"],"events":{"jump_takeoff_candidate":"candidate","jump_landing_candidate":"candidate","jump_assessed":"assessment"}},
+  "bigair/camera/v1": {"target":"camera","key":[],"events":{"marker":"marker","recording_ref":"recording","recording_started":"signal","recording_stopped":"signal"}}
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "s4s/v1/bigair/skier/v2/e70e01bd-7623-4c97-b6fa-d7b7f98017ce/001/event",
+  "payload": [
+    {
+      "n": "meta/boot_id",
+      "vs": "boot-a",
+      "bt": 1796083201
+    },
+    {
+      "n": "meta/seq",
+      "u": "count",
+      "v": 1
+    },
+    {
+      "n": "event/name",
+      "vs": "jump_takeoff_candidate"
+    },
+    {
+      "n": "jump/id",
+      "vs": "jump-7"
+    }
+  ]
+}

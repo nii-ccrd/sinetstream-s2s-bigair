@@ -1,0 +1,5 @@
+[
+  {"id":"jump","label":"ジャンプの振り返り","description":"採用された離陸と着地を結ぶ。","version":1,"key":["session","participant","jump/id"],"start":"jump_takeoff_candidate","end":"jump_landing_candidate","before":3,"after":5,"markers":["jump_takeoff_candidate","jump_landing_candidate"]},
+  {"id":"takeoff","label":"離陸のみの確認","description":"着地未確定時に離陸の前後を確認する。","version":1,"key":["session","participant","jump/id"],"start":"jump_takeoff_candidate","end":"jump_takeoff_candidate","before":3,"after":8,"markers":["jump_takeoff_candidate"]},
+  {"id":"landing","label":"着地のみの確認","description":"離陸未確定時に着地の前後を確認する。","version":1,"key":["session","participant","jump/id"],"start":"jump_landing_candidate","end":"jump_landing_candidate","before":8,"after":5,"markers":["jump_landing_candidate"]}
+]

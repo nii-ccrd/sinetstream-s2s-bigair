@@ -1,0 +1,6355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sinetstream:s4s:v1:bigair:camera:v1:periodic",
+  "title": "S4S bigair/camera/v1/periodic Draft",
+  "description": "S4S 0.1.0 Draft: a constrained SenML JSON profile, not a validator for all RFC 8428 extensions.",
+  "type": "array",
+  "minItems": 3,
+  "maxItems": 8192,
+  "prefixItems": [
+    {
+      "allOf": [
+        {
+          "type": "object",
+          "required": [
+            "n"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "n": {
+              "type": "string"
+            },
+            "bn": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bt": {
+              "type": "number",
+              "minimum": 100000000
+            },
+            "t": {
+              "type": "number"
+            },
+            "u": {
+              "type": "string"
+            },
+            "v": {
+              "type": "number"
+            },
+            "vs": {
+              "type": "string"
+            },
+            "vb": {
+              "type": "boolean"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/boot_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/seq"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "meta/config_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "media/id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "media/duration"
+                },
+                "v": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "u": {
+                  "const": "s"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/frame_index"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/person_index"
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "u": {
+                  "const": "count"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/track_id"
+                },
+                "vs": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/nose/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/nose/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_eye/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_eye/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_eye/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_eye/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_ear/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_ear/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_ear/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_ear/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_shoulder/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_shoulder/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_shoulder/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_shoulder/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_elbow/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_elbow/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_elbow/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_elbow/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_wrist/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_wrist/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_wrist/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_wrist/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_hip/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_hip/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_hip/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_hip/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_knee/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_knee/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_knee/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_knee/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_ankle/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/left_ankle/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_ankle/x"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose/right_ankle/y"
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "vs"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/space"
+                },
+                "vs": {
+                  "type": "string",
+                  "enum": [
+                    "body"
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "v"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "u"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/nose/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/nose/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/nose/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_eye/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_eye/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_eye/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_eye/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_eye/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_eye/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_ear/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_ear/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_ear/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_ear/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_ear/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_ear/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_shoulder/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_shoulder/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_shoulder/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_shoulder/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_shoulder/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_shoulder/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_elbow/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_elbow/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_elbow/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_elbow/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_elbow/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_elbow/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_wrist/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_wrist/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_wrist/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_wrist/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_wrist/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_wrist/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_hip/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_hip/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_hip/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_hip/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_hip/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_hip/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_knee/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_knee/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_knee/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_knee/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_knee/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_knee/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_ankle/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_ankle/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/left_ankle/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_ankle/x"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_ankle/y"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "n",
+                "v",
+                "u"
+              ],
+              "properties": {
+                "n": {
+                  "const": "pose3d/right_ankle/z"
+                },
+                "v": {
+                  "type": "number"
+                },
+                "u": {
+                  "const": "m"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "vs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "vb"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "required": [
+            "bt"
+          ],
+          "properties": {
+            "n": {
+              "const": "meta/boot_id"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "items": {
+    "type": "object",
+    "required": [
+      "n"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "n": {
+        "type": "string"
+      },
+      "bn": {
+        "type": "string",
+        "minLength": 1
+      },
+      "bt": {
+        "type": "number",
+        "minimum": 100000000
+      },
+      "t": {
+        "type": "number"
+      },
+      "u": {
+        "type": "string"
+      },
+      "v": {
+        "type": "number"
+      },
+      "vs": {
+        "type": "string"
+      },
+      "vb": {
+        "type": "boolean"
+      }
+    },
+    "oneOf": [
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/boot_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/seq"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "meta/config_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "media/id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "media/duration"
+          },
+          "v": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "u": {
+            "const": "s"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/frame_index"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/person_index"
+          },
+          "v": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "u": {
+            "const": "count"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/track_id"
+          },
+          "vs": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/nose/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/nose/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_eye/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_eye/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_eye/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_eye/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_ear/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_ear/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_ear/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_ear/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_shoulder/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_shoulder/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_shoulder/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_shoulder/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_elbow/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_elbow/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_elbow/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_elbow/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_wrist/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_wrist/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_wrist/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_wrist/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_hip/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_hip/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_hip/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_hip/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_knee/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_knee/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_knee/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_knee/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_ankle/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/left_ankle/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_ankle/x"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose/right_ankle/y"
+          },
+          "v": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "vs"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/space"
+          },
+          "vs": {
+            "type": "string",
+            "enum": [
+              "body"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "v"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            },
+            {
+              "required": [
+                "u"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/nose/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/nose/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/nose/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_eye/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_eye/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_eye/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_eye/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_eye/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_eye/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_ear/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_ear/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_ear/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_ear/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_ear/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_ear/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_shoulder/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_shoulder/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_shoulder/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_shoulder/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_shoulder/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_shoulder/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_elbow/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_elbow/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_elbow/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_elbow/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_elbow/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_elbow/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_wrist/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_wrist/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_wrist/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_wrist/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_wrist/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_wrist/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_hip/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_hip/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_hip/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_hip/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_hip/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_hip/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_knee/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_knee/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_knee/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_knee/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_knee/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_knee/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_ankle/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_ankle/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/left_ankle/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_ankle/x"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_ankle/y"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "required": [
+          "n",
+          "v",
+          "u"
+        ],
+        "properties": {
+          "n": {
+            "const": "pose3d/right_ankle/z"
+          },
+          "v": {
+            "type": "number"
+          },
+          "u": {
+            "const": "m"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "vs"
+              ]
+            },
+            {
+              "required": [
+                "vb"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
